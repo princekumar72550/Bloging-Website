@@ -31,7 +31,7 @@ class Blogs(models.Model):
     short_description = models.CharField(max_length=1000, blank=True, null=True)
     blog_body = models.TextField(max_length=3000, blank=True, null=True)
     status = models.CharField(max_length=100, choices=STATUS_CHOICES, default='draft')
-    is_featured = models.BooleanField(default=False)  # ✅ Correct spelling
+    is_featured = models.BooleanField(default=False) 
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
@@ -40,3 +40,6 @@ class Blogs(models.Model):
 
     class Meta:
         verbose_name_plural = 'Blogs'
+    
+    def __str__(self):
+        return self.title
