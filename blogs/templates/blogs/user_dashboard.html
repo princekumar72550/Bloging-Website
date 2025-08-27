@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — {{ username }}{% endblock %}
+
+{% block content %}
+<div class="container-fluid mt-4">
+    <div class="row">
+        <!-- Sidebar -->
+        <div class="col-md-3">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h4>{{ username }}</h4>
+                    <hr>
+                    <ul class="nav flex-column">
+                        <li class="nav-item">
+                            <a href="{% url 'blogs:user_dashboard' username %}" class="nav-link">🏠 Dashboard</a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="{% url 'blogs:create_post' username %}" class="nav-link">➕ Create Post</a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="{% url 'users:profile' username %}" class="nav-link">👤 My Profile</a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="{% url 'blogs:logout' %}" class="nav-link text-danger">🚪 Logout</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="col-md-9">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h3>My Blog Posts</h3>
+                    <a href="{% url 'blogs:create_post' username %}" class="btn btn-primary mb-3">➕ New Post</a>
+                    
+                    {% if posts %}
+                        <div class="table-responsive">
+                            <table class="table table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>Title</th>
+                                        <th>Status</th>
+                                        <th>Created At</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for post in posts %}
+                                    <tr>
+                                        <td><a href="{% url 'blogs:post_detail' post.pk %}">{{ post.title }}</a></td>
+                                        <td>{{ post.status|title }}</td>
+                                        <td>{{ post.created_at|date:"M d, Y" }}</td>
+                                        <td>
+                                            <a href="{% url 'blogs:edit_post' username post.pk %}" class="btn btn-sm btn-warning">Edit</a>
+                                            <a href="{% url 'blogs:delete_post' username post.pk %}" class="btn btn-sm btn-danger">Delete</a>
+                                        </td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    {% else %}
+                        <p>No posts yet. <a href="{% url 'blogs:create_post' username %}">Create your first post</a>!</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

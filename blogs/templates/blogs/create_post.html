@@ -1,0 +1,100 @@
+{% extends 'base.html' %}
+{% block title %}Create Post{% endblock %}
+
+{% block content %}
+<div class="container mt-4" style="max-width: 700px;">
+    <h2 class="mb-4">Create Blog Post</h2>
+
+    <!-- Display success / error messages -->
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <!-- Display non-field errors -->
+    {% if form.non_field_errors %}
+        <div class="alert alert-danger">
+            {% for error in form.non_field_errors %}
+                {{ error }}<br>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <form method="post" enctype="multipart/form-data" class="card shadow-sm p-4 rounded-3">
+        {% csrf_token %}
+
+        <!-- Title -->
+        <div class="mb-3">
+            {{ form.title.label_tag }}
+            {{ form.title }}
+            {% for error in form.title.errors %}
+                <div class="text-danger small">{{ error }}</div>
+            {% endfor %}
+        </div>
+
+        <!-- Content -->
+        <div class="mb-3">
+            {{ form.content.label_tag }}
+            {{ form.content }}
+            {% for error in form.content.errors %}
+                <div class="text-danger small">{{ error }}</div>
+            {% endfor %}
+        </div>
+
+        <!-- Category (manual loop) -->
+        <div class="mb-3">
+            <label for="id_category" class="form-label">{{ form.category.label }}</label>
+            <select name="category" class="form-control" id="id_category" required>
+                <option value="">---------</option>
+                {% for category in categories %}
+                    {% if form.instance.category and category.id == form.instance.category.id %}
+                        <option value="{{ category.id }}" selected>{{ category.name }}</option>
+                    {% else %}
+                        <option value="{{ category.id }}">{{ category.name }}</option>
+                    {% endif %}
+                {% endfor %}
+            </select>
+            {% for error in form.category.errors %}
+                <div class="text-danger small">{{ error }}</div>
+            {% endfor %}
+        </div>
+
+        <!-- Status -->
+        <div class="mb-3">
+            {{ form.status.label_tag }}
+            {{ form.status }}
+            {% for error in form.status.errors %}
+                <div class="text-danger small">{{ error }}</div>
+            {% endfor %}
+        </div>
+
+        <!-- Image -->
+        <div class="mb-3">
+            {{ form.image.label_tag }}
+            {{ form.image }}
+            {% for error in form.image.errors %}
+                <div class="text-danger small">{{ error }}</div>
+            {% endfor %}
+        </div>
+
+        <!-- Read-only created_at / updated_at (only when editing) -->
+        {% if form.instance.pk %}
+            <div class="mb-3">
+                <label class="form-label">Created Date & Time</label>
+                <input type="text" class="form-control" value="{{ form.instance.created_at }}" readonly>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Updated Date & Time</label>
+                <input type="text" class="form-control" value="{{ form.instance.updated_at }}" readonly>
+            </div>
+        {% endif %}
+
+        <!-- Submit -->
+        <button type="submit" class="btn btn-primary w-100">Save</button>
+    </form>
+</div>
+{% endblock %}
